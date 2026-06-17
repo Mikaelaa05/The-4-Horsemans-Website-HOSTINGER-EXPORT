@@ -1,0 +1,433 @@
+body {
+    background-color: #1a241f;
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Two-column split matching mockup layout definitions */
+.admin-container {
+    display: flex;
+    width: 100%;
+    flex: 1;            /* Keeps forcing the container to take up all remaining vertical room */
+    align-items: stretch; /* Added: Forces children sides to stretch to the exact bottom */
+    box-sizing: border-box;
+}
+
+.admin-split-side {
+    flex: 1;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;   /* Added: Forces both columns to pull down all the way to the footer */
+    box-sizing: border-box;
+}
+
+/* Left panel background matching Post Management theme */
+.post-management-side {
+    background-color: #82631a;
+    border-right: 4px solid #000;
+}
+
+/* Right panel background matching Account Management theme */
+.account-management-side {
+    background-color: #26332c;
+}
+
+/* Title treatment matching Luckiest Guy font treatments */
+.admin-main-title {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 3.5rem;
+    color: #fff;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    -webkit-text-stroke: 2px #000;
+    text-shadow: 4px 4px 0px #000;
+}
+
+/* Skewed Search box wraps styling */
+.search-box-skew {
+    position: relative;
+    margin: 0 auto 35px auto;
+    width: 90%;
+    max-width: 550px;
+}
+
+.search-box-skew input {
+    width: 100%;
+    padding: 14px 50px 14px 24px;
+    font-size: 1.1rem;
+    border: 4px solid #000;
+    border-radius: 40px;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    box-shadow: 4px 4px 0px #000;
+}
+
+.search-filter-icon {
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    color: #000;
+    pointer-events: none;
+}
+
+/* Scroll Container lists blocks */
+.scroll-container-panel {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 680px;
+    padding: 10px 15px 10px 5px;
+}
+
+.scroll-container-panel::-webkit-scrollbar {
+    width: 12px;
+}
+.scroll-container-panel::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+.scroll-container-panel::-webkit-scrollbar-thumb {
+    background: #f7d060;
+    border: 3px solid #000;
+    border-radius: 10px;
+}
+
+/* --- POST MANAGEMENT CARD STYLING (MATCHING FORUM PICTURE) --- */
+
+/* Parent wrapper containing the card and detached buttons underneath */
+.post-management-wrapper {
+    margin-bottom: 35px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Container defining horizontal left profile and right card content */
+.forum-admin-card {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/* Avatar Frame Block aligned to the left side */
+.card-meta-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100px;
+    flex-shrink: 0;
+}
+
+.admin-avatar-box {
+    width: 75px;
+    height: 75px;
+    background-color: #fff;
+    border: 4px solid #000;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 4px 4px 0px #000;
+}
+
+.user-avatar-img {
+    width: 100%;
+    height: 100%;
+    -o-object-fit: cover;
+       object-fit: cover;
+}
+
+/* Username Tag block underneath user avatar icon frame */
+.admin-username-tag {
+    background-color: #fff;
+    color: #000;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 4px 8px;
+    border: 3px solid #000;
+    border-radius: 6px;
+    margin-top: 8px;
+    width: 90px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 2px 2px 0px #000;
+}
+
+/* Card Content Bubble containing the red headers and posts texts */
+.card-bubble-content {
+    flex: 1;
+    background-color: #ff4d4d; /* Updated to match the high-quality vibrant red shade */
+    border: 4px solid #000;
+    border-radius: 14px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 5px 5px 0px #000;
+}
+
+/* Heading block metadata line strip inside the bubble elements layout */
+.bubble-header-row {
+    border-bottom: 4px solid #000;
+    padding: 12px 20px;
+    background-color: rgba(0, 0, 0, 0.15);
+}
+
+.bubble-post-title {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 1.5rem;
+    margin: 0;
+    color: #000000; /* Post Title color synchronized back to solid black */
+    letter-spacing: 0.5px;
+}
+
+/* White message content section bubble lower internal tracking grid */
+.bubble-post-text-area {
+    background-color: #fff;
+    padding: 20px;
+    min-height: 85px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.bubble-post-text {
+    font-size: 1.05rem;
+    font-weight: bold; /* Body text forced to Bold */
+    color: #000;
+    margin: 0 0 15px 0;
+    line-height: 1.5;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Bottom status tracking metadata layout row */
+.bubble-post-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #000;
+}
+
+.post-footer-date {
+    font-style: normal;
+}
+
+.post-footer-likes {
+    background-color: #f0f0f0;
+    border: 2px solid #000;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* Detached Action Buttons Container Row Floating directly Underneath */
+.admin-detached-actions-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    padding-right: 5px;
+}
+
+.btn-detached-mod {
+    padding: 8px 24px;
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    border: 4px solid #000;
+    box-shadow: 4px 4px 0px #000;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: transform 0.05s ease, box-shadow 0.05s ease;
+}
+
+.btn-detached-mod:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #000;
+}
+
+.btn-detached-dismiss {
+    background: #ffe066;
+    color: #000;
+}
+
+.btn-detached-delete {
+    background: #ff4d4d; /* Matches updated vibrant red color theme */
+    color: #fff;
+}
+
+/* --- USER MODERATION LAYOUT ELEMENTS STYLING --- */
+
+/* Account Row Cards styling (Right Side) */
+.account-admin-card {
+    background-color: #0d1310;
+    border: 4px solid #000;
+    border-radius: 0px;
+    transform: skewX(-6deg);
+    padding: 16px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 6px 6px 0px #000;
+}
+
+.account-profile-block {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transform: skewX(6deg);
+}
+
+.account-profile-block .admin-username-tag {
+    margin: 0;
+    font-size: 1.1rem;
+    width: auto;
+    padding: 6px 14px;
+}
+
+/* Single Red Account Delete Button Component Elements configuration */
+.btn-account-delete-single {
+    background: #ff4d4d; /* Synchronized to match cohesive interface colors */
+    color: #fff;
+    padding: 10px 20px;
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    border: 3px solid #000;
+    box-shadow: 3px 3px 0px #000;
+    cursor: pointer;
+    text-transform: uppercase;
+    width: 100%;
+    margin-top: 5px;
+    transform: skewX(6deg);
+}
+
+.btn-account-delete-single:active {
+    transform: translate(2px, 2px) skewX(6deg);
+    box-shadow: 1px 1px 0px #000;
+}
+
+/* Modals Overlay & Layout Structure elements */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+}
+.modal-overlay.hidden { display: none; }
+
+.comic-modal-box {
+    background-color: #fff;
+    border: 5px solid #000;
+    width: 460px;
+    box-shadow: 8px 8px 0px rgba(0,0,0,1);
+    padding: 0;
+}
+
+.comic-modal-header {
+    background-color: #f7d060;
+    color: #000;
+    padding: 12px;
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 1.5rem;
+    text-align: center;
+    border-bottom: 5px solid #000;
+    letter-spacing: 1px;
+}
+
+.comic-modal-body {
+    padding: 24px;
+    color: #000;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.comic-input-group {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.comic-input-group label {
+    font-size: 0.9rem;
+    color: #000;
+}
+
+.comic-input-group input[type="text"] {
+    padding: 10px;
+    border: 3px solid #000;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.comic-modal-footer {
+    padding: 16px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 4px solid #000;
+    background-color: #f0f0f0;
+}
+
+.btn-modal-action {
+    padding: 10px 20px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: 3px solid #000;
+    cursor: pointer;
+    box-shadow: 3px 3px 0px #000;
+}
+
+.action-ok { background-color: #f7d060; color: #000; }
+.action-cancel { background-color: #fff; color: #000; }
+.empty-panel-msg { color: rgba(255,255,255,0.6); text-align: center; margin-top: 60px; font-weight: 700; font-style: italic; }
+
+/* Secondary Double Confirmation Layout Styles */
+.btn-double-confirm {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 1.3rem;
+    padding: 12px 30px;
+    border: 4px solid #000;
+    cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow: 4px 4px 0px #000;
+    transition: transform 0.05s ease;
+}
+
+.double-yes {
+    background-color: #4E9F3D;
+    color: #fff;
+}
+
+.double-no {
+    background-color: #ff4d4d;
+    color: #fff;
+}
+
+.btn-double-confirm:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #000;
+}
+
+.text-center {
+    text-align: center;
+}

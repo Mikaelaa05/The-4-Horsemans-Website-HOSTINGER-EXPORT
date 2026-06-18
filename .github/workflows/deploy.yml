@@ -12,7 +12,9 @@ jobs:
     steps:
     - name: 🚚 Get latest code
       uses: actions/checkout@v4
-    
+      with:
+        fetch-depth: 0 # Forces GitHub to fetch all history so git tracking doesn't throw exit code 128
+
     - name: 📂 Sync files over FTP to Hostinger
       uses: SamKirkland/FTP-Deploy-Action@v4.3.5
       with:
@@ -22,6 +24,8 @@ jobs:
         port: 21
         local-dir: ./
         server-dir: /public_html/
+        state-name: .ftp-deploy-sync-state.json
+        timeout: 180000 # Extended timeout in milliseconds to give Hostinger plenty of processing time
         exclude: |
           **/.git*
           **/.git*/**

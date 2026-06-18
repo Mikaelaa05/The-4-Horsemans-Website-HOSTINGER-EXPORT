@@ -39,9 +39,10 @@
                     <h2 class="block-heading text-yellow">What is EggSheld?</h2>
                     <div class="block-row">
                         <div class="figma-dark-card">
-                            <p>EggSheld is a fun and exciting game where you join a cast of quirky egg characters on a
-                                wild adventure! Defend your base, utilize specialized tools, and hold off waves of
-                                oncoming invaders.</p>
+                            <p>EggSheld is an isometric strategy-survival tower defense game revolving around poultry farming
+                                while defending the shelter (Shellter) from wandering Shellwalkers. EggSheld takes place in a world
+                                of sentient eggs where calamity has struck, leading to the higher class to hoard the remaining food
+                                supply and cause some eggs to go mad and eat each other, becoming Shellwalkers.</p>
                         </div>
                         <div class="block-asset-frame">
                             <img src="/assets/img/eggsheld_logo.png" alt="EggSheld Logo" class="block-img">
@@ -56,9 +57,11 @@
                     <h2 class="block-heading text-brown">Storyline</h2>
                     <div class="block-row row-reverse">
                         <div class="figma-dark-card">
-                            <p>The story begins with Megg and friends as they defend their world from the mischievous
-                                Fowl Troops and mysterious Shellwalkers. Will they crack under pressure or save the day?
-                            </p>
+                            <p>EggSheld is set in an alternate world where everyone is Egg people, with some going insane
+                                and turning into Shellwalkers due to the lack of food from the hoarding of the higher ups.
+                                The player takes on the role of Sheldon, a human turned into an egg, who must navigate the
+                                broken society, using his farming skills to survive, to defend, and to teach other eggs how
+                                to make food for themselves along the way.</p>
                         </div>
                         <div class="block-asset-frame">
                             <img src="/assets/img/portraits/Megg EggSheld Color No BG - CROPPED.png" alt="Megg"
@@ -101,10 +104,20 @@
 
                     <div class="download-container-box">
                         <h2 class="block-heading text-brown">Download the game!</h2>
-                        <a href="/assets/downloads/eggsheld.zip" class="figma-download-btn">Download here!</a>
+                        <a href="/assets/downloads/eggsheld.zip" download="eggsheld.zip" class="figma-download-btn">Download here!</a>
                     </div>
                 </div>
                 <div class="section-bottom-decoration chicken-decor"></div>
+            </section>
+
+            <section class="eggsheld-block green-theme has-decoration-grass">
+                <div class="block-container center-content">
+                    <h2 class="block-heading text-yellow">We Value Your Feedback!</h2>
+                    <div class="survey-showcase-box">
+                        <img src="/assets/img/EggSheld Surveys.png" alt="EggSheld Game and Website QR Surveys" class="survey-qr-image">
+                    </div>
+                </div>
+                <div class="section-bottom-decoration grass-decor"></div>
             </section>
 
         </main>

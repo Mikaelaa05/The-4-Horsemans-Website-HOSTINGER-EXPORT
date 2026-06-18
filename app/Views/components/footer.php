@@ -14,14 +14,14 @@
 
         <span class="footer-contact-label">Contact Us at:</span>
         <div class="footer-socials">
-            <a href="#" target="_blank" class="social-icon facebook" title="Facebook">
+            <a href="https://www.facebook.com/profile.php?id=61591116684722" target="_blank" class="social-icon facebook" title="Facebook">
                 <i class="fab fa-facebook"></i> @eggsheld
             </a>
-            <a href="#" target="_blank" class="social-icon instagram" title="Instagram">
+            <a href="https://www.instagram.com/eggsheld?igsh=MWx3aWo4enZleXp5aw==" target="_blank" class="social-icon instagram" title="Instagram">
                 <i class="fab fa-instagram"></i> @eggsheld
             </a>
-            <a href="mailto:the4horsemans@gmail.com" class="social-icon gmail" title="Gmail">
-                <i class="fas fa-envelope"></i> the4horsemans@gmail.com
+            <a href="mailto:the4fourhorsemans@gmail.com" class="social-icon gmail" title="Gmail">
+                <i class="fas fa-envelope"></i> the4fourhorsemans@gmail.com
             </a>
         </div>
 

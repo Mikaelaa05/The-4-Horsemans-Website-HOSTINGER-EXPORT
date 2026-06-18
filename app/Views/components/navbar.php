@@ -8,6 +8,7 @@ $accountType = $session->get('account_type');
 <script>
     (function () {
         let loopInterval = null;
+        let isMailtoClicked = false; // Flag to track mailto clicks across events
 
         // Sequence assets matching frame logic
         const frames = [
@@ -25,17 +26,14 @@ $accountType = $session->get('account_type');
             const loadingText = document.getElementById('loading-text');
             if (!screen || !characterImg || !loadingText) return;
 
-            // Clear any lingering loop clocks 
             if (loopInterval) clearInterval(loopInterval);
 
             let currentFrame = 0;
 
-            // Set first frame instantly
             characterImg.src = "/assets/img/loading_screen/" + frames[currentFrame].img;
             loadingText.textContent = frames[currentFrame].text;
             screen.classList.add('active');
 
-            // Cycle frames every 450ms
             loopInterval = setInterval(() => {
                 currentFrame = (currentFrame + 1) % frames.length;
                 characterImg.src = "/assets/img/loading_screen/" + frames[currentFrame].img;
@@ -50,39 +48,54 @@ $accountType = $session->get('account_type');
                 clearInterval(loopInterval);
                 loopInterval = null;
             }
-            // Trigger smooth main body layout appearance fade-in
             document.body.classList.add('fade-in');
         }
 
-        // Initialize and clean up when layout structures become available
+        // Run immediately to trap the native page loading rendering state
+        startLoadingSequence();
+
+        // Safe hooks to ensure the loading screen turns off when resources are ready
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', endLoadingSequence);
         } else {
-            window.addEventListener('load', endLoadingSequence);
+            endLoadingSequence();
         }
+        window.addEventListener('load', endLoadingSequence);
 
-        // Intercept standard user navigation to instantly deploy animation loop
+        // Click interceptor rules for normal link transitions
         document.addEventListener('click', function (e) {
             const anchor = e.target.closest('a');
-            if (anchor &&
-                anchor.href &&
-                !anchor.href.includes('#') &&
-                anchor.getAttribute('target') !== '_blank' &&
-                !anchor.href.startsWith('javascript:')) {
+            if (anchor) {
+                const hrefAttr = anchor.getAttribute('href') || '';
+                
+                // If it is a mailto link, set flag and prevent loading screen execution
+                if (/^mailto:/i.test(hrefAttr)) {
+                    isMailtoClicked = true;
+                    // Reset flag after a brief window once beforeunload checks clear
+                    setTimeout(() => { isMailtoClicked = false; }, 1000);
+                    return;
+                }
+
+                // EXCLUSION CHECKS: Skip triggering if link is empty, an anchor link, a download, or javascript
+                if (!hrefAttr || 
+                    hrefAttr.includes('#') || 
+                    anchor.getAttribute('target') !== '_blank' || 
+                    anchor.hasAttribute('download') || 
+                    /^javascript:/i.test(hrefAttr)) {
+                    return; 
+                }
+                
                 startLoadingSequence();
             }
         });
 
-        // 🔥 FIX: Intercept forms carefully, excluding those requiring verification
         document.addEventListener('submit', function (e) {
             const form = e.target;
 
-            // If the form has a "no-auto-load" data attribute or class, skip it!
             if (form.hasAttribute('data-no-auto-load') || form.classList.contains('no-auto-load')) {
                 return;
             }
 
-            // Optional check: If code validation has already cancelled the submission event, stop
             if (e.defaultPrevented) {
                 return;
             }
@@ -90,12 +103,14 @@ $accountType = $session->get('account_type');
             startLoadingSequence();
         });
 
-        // Capture Page Refreshes (Ctrl + R, Ctrl + F5, or manual browser reloads)
         window.addEventListener('beforeunload', function () {
+            // Bypass loading screens if a mailto link kicked off this process
+            if (isMailtoClicked) {
+                return;
+            }
             startLoadingSequence();
         });
 
-        // Expose a global hook so complex forms can trigger the loading sequence manually
         window.EggSheld = window.EggSheld || {};
         window.EggSheld.startLoading = startLoadingSequence;
         window.EggSheld.endLoading = endLoadingSequence;
@@ -120,10 +135,11 @@ $accountType = $session->get('account_type');
         <a href="/" class="navbar-link<?= $currentPath === '' ? ' active' : '' ?>">Home</a>
         <a href="/about_us" class="navbar-link<?= $currentPath === 'about_us' ? ' active' : '' ?>">About Us</a>
         <a href="/forums" class="navbar-link<?= $currentPath === 'forums' ? ' active' : '' ?>">Forums</a>
+        
         <div class="navbar-account-dropdown">
-            <span class="navbar-link<?= $currentPath === 'my_account_management' ? ' active' : '' ?>" style="cursor: pointer;">
+            <span class="navbar-link<?= $currentPath === 'my_account_management' ? ' active' : '' ?>" style="cursor: default; pointer-events: none; display: inline-block;">
                 My Account
-                <span class="arrow">&#9650;</span>
+                <span class="arrow" style="pointer-events: none;">&#9650;</span>
             </span>
             <div class="dropdown-menu">
                 <?php if (!$isLoggedIn): ?>
@@ -135,6 +151,7 @@ $accountType = $session->get('account_type');
                 <?php endif; ?>
             </div>
         </div>
+
         <?php if ($isLoggedIn && $accountType === 'admin'): ?>
             <a href="/admin_panel" class="navbar-link<?= $currentPath === 'admin_panel' ? ' active' : '' ?>">Admin Panel</a>
         <?php endif; ?>

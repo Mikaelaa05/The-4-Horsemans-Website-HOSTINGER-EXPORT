@@ -37,10 +37,12 @@
                     <h2 class="block-heading text-yellow">Who Are We?</h2>
                     <div class="block-row">
                         <div class="figma-dark-card">
-                            <p> We are <strong>The 4 Horsemans</strong>, a dedicated group of developers, creators, and
-                                artists passionate about turning quirky, creative ideas into highly engaging gaming
-                                experiences. Driven by our love for strategy and fun, we poured our hearts into building
-                                the vibrant world of EggSheld.</p>
+                            <p> The 4 Horsemans was founded in 2025, a team of college students under Information Technology that
+                                specializes in Animation and Game Development. The 4 Horsemans was established by Michael Andrae E. Cid,
+                                Syrrlian Nathaniel Castro, Baron Jamille J. Andres, and Jan-Michael J. Laguesma II. Driven by the
+                                increasing need for such tools. Their dedication extends to creating games that tackle enduring
+                                global challenges, with the goal of fostering positive change. As upcoming game developers,
+                                the team partakes in brainstorming ideas and combining them all into one output.</p>
                         </div>
                         <div class="block-asset-frame">
                             <img src="/assets/img/The 4 Horsemans Team Logo No BG.png" class="block-img"

@@ -121,12 +121,10 @@ $accountType = $session->get('account_type');
         <a href="/about_us" class="navbar-link<?= $currentPath === 'about_us' ? ' active' : '' ?>">About Us</a>
         <a href="/forums" class="navbar-link<?= $currentPath === 'forums' ? ' active' : '' ?>">Forums</a>
         <div class="navbar-account-dropdown">
-            <!-- Modified href to javascript:void(0); to optimize mobile tap menus -->
-            <a href="javascript:void(0);"
-                class="navbar-link<?= $currentPath === 'my_account_management' ? ' active' : '' ?>">
+            <span class="navbar-link<?= $currentPath === 'my_account_management' ? ' active' : '' ?>" style="cursor: pointer;">
                 My Account
                 <span class="arrow">&#9650;</span>
-            </a>
+            </span>
             <div class="dropdown-menu">
                 <?php if (!$isLoggedIn): ?>
                     <a href="/sign_up" class="dropdown-item">Sign Up</a>
